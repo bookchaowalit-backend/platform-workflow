@@ -3,7 +3,7 @@
 # uv.lock (`uv sync --frozen`), the same lock CI installs; tests/test_build_hygiene.py keeps
 # the lock, [tool.uv.sources] and this file from drifting apart.
 FROM python:3.12-slim AS build
-COPY --from=ghcr.io/astral-sh/uv:0.13.1@sha256:4a1f3666816dafadd20ceb71eac9a7d56d7ef30279f7d64048519ab901ada336 /uv /bin/uv
+COPY --from=ghcr.io/astral-sh/uv:0.13.13@sha256:b22461f453ec935bce4a4c3f81f6a0b108868936a28d19ba268187a561bb27af /uv /bin/uv
 RUN apt-get update \
     && apt-get install -y --no-install-recommends git \
     && rm -rf /var/lib/apt/lists/*
