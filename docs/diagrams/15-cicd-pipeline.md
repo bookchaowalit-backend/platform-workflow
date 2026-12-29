@@ -1,10 +1,10 @@
 # 15 — CI/CD pipeline
 
-workflow เดียว `.github/workflows/check.yml` (GitHub-hosted, public repo) มี 4 job ที่รันขนานกัน ไม่มี `needs` ระหว่างกัน และ **ไม่มี deploy job**
+สอง workflow (GitHub-hosted, public repo): `.github/workflows/ci.yml` (job `contract`) และ `.github/workflows/check.yml` (job ที่เหลือ) รันขนานกัน ไม่มี `needs` ระหว่างกัน และ **ไม่มี deploy job**
 
 ```mermaid
 flowchart TD
-  T(["push any branch, pull_request, workflow_dispatch; concurrency check-ref, cancel in progress; permissions contents read"])
+  T(["push any branch, pull_request, workflow_dispatch; concurrency ci-ref and check-ref, cancel in progress; permissions contents read"])
   T --> C["contract: ubuntu-latest, 10 min, matrix Python 3.11 and 3.12"]
   T --> P["python: platform-ci-workflows ci-python.yml v1.1.1 at 87dc5e1c"]
   T --> S["security: platform-ci-workflows security.yml v1.1.1 at 87dc5e1c"]
@@ -34,7 +34,7 @@ flowchart TD
   END -.->|"manual, outside GitHub"| DEP["railway up --ci from git archive main"]
 ```
 
-Sources: `.github/workflows/check.yml`, `scripts/check.sh`, `pyproject.toml` (`[tool.coverage.run]`, `[tool.mypy]`, `[tool.ruff]`), `bookchaowalit/platform-ci-workflows` `.github/workflows/ci-python.yml` and `security.yml` at `87dc5e1c` (step and job names read via `gh api`), ops record: book-platforms-status (2026-11-03) (deploy recipe)
+Sources: `.github/workflows/ci.yml`, `.github/workflows/check.yml`, `scripts/check.sh`, `pyproject.toml` (`[tool.coverage.run]`, `[tool.mypy]`, `[tool.ruff]`), `bookchaowalit/platform-ci-workflows` `.github/workflows/ci-python.yml` and `security.yml` at `87dc5e1c` (step and job names read via `gh api`), ops record: book-platforms-status (2026-11-03) (deploy recipe)
 
 หมายเหตุ
 

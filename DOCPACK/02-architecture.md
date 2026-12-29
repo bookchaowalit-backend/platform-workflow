@@ -147,11 +147,11 @@ flowchart TB
 |---|---|---|
 | lock resolve core commit ที่ review แล้ว; dependency จาก lock เท่านั้น; image multi-stage non-root; `.dockerignore` | `tests/test_build_hygiene.py` | `check.yml` |
 | workflow action pin SHA เต็ม | `test_every_workflow_action_is_sha_pinned` | `check.yml` |
-| vendored schema ตรง canonical; contract ตรง registry | `scripts/check_schema_pin.py`, `scripts/check_registry_alignment.py`, `tests/test_drift_checks.py`, `scripts/check.py` | `check.yml` |
+| vendored schema ตรง canonical; contract ตรง registry | `scripts/check_schema_pin.py`, `scripts/check_registry_alignment.py`, `tests/test_drift_checks.py`, `scripts/check.py` | `ci.yml` |
 | lease fencing, idempotency, retry/dead, RLS | `tests/runtime/test_jobs.py`, `tests/runtime/test_app_worker.py`, `tests/runtime/test_error_mapping.py` | `check.yml` → reusable `ci-python.yml` @ `87dc5e1c` |
 | worker token ที่ได้จาก identity และ fail-safe | `tests/runtime/test_worker_authorization.py` | `check.yml` |
 | ไม่มี free text ออกไป Sentry | `tests/test_sentry.py`, `tests/runtime/test_sentry_boundary.py` | `check.yml` |
-| scheduler inventory BOO-165 ไม่เพี้ยน | `scripts/scheduler_inventory.py`, `tests/test_scheduler_inventory.py` | `check.yml` |
+| scheduler inventory BOO-165 ไม่เพี้ยน | `scripts/scheduler_inventory.py`, `tests/test_scheduler_inventory.py` | `ci.yml` |
 | coverage ≥ 77% | `coverage-threshold: "77"` | `check.yml` |
 | dependency / secret scan | reusable `security.yml` @ `87dc5e1c` | `check.yml` |
 

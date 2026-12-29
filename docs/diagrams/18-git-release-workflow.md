@@ -32,9 +32,9 @@ Sources: `git log --first-parent --format='%h %ad %s' origin/main`, `gh pr list 
 ```mermaid
 flowchart LR
   B["Feature branch"] --> PR["Pull request"]
-  PR --> CI["check.yml on push + pull_request"]
+  PR --> CI["ci.yml and check.yml on push + pull_request"]
   CI -->|"green"| M["Merge commit on main, often by agent"]
-  M --> CIM["check.yml on push main"]
+  M --> CIM["ci.yml and check.yml on push main"]
   M --> D["Owner or agent: git archive main, railway up --ci"]
   D --> RZ["Verify /readyz 200 and sentry enabled log"]
 ```
