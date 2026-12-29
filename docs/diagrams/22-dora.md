@@ -9,7 +9,7 @@
 flowchart LR
   M["First-parent commit on main"] --> DF["Deployment frequency proxy"]
   PRC["PR branch first commit"] --> LT["Lead time: first commit to merge"]
-  M --> CI["check.yml push on main"]
+  M --> CI["ci.yml and check.yml push on main"]
   CI -->|"failure"| CFR["Change fail rate proxy"]
   CI -->|"red to next green"| REC["Recovery time proxy"]
   M -->|"fix titled PR"| RW["Rework rate"]

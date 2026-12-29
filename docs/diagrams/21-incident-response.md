@@ -20,7 +20,7 @@ flowchart TD
   R5 --> FIX
   FIX{"Fix path"}
   FIX -->|"config"| F1["railway variables, redeploy"]
-  FIX -->|"code"| F2["Branch, PR, check.yml green, merge, railway up --ci"]
+  FIX -->|"code"| F2["Branch, PR, ci.yml and check.yml both green, merge, railway up --ci"]
   FIX -->|"severe"| F3["Rollback: route consumers to task adapter, stop producers and workers, keep DB"]
   F1 --> V["Verify /readyz 200"]
   F2 --> V

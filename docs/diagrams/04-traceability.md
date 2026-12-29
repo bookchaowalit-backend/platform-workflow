@@ -1,7 +1,7 @@
 # 04 — Traceability (RTM)
 
 ไม่มี `specs/` ใน repo; requirement มาจาก `PRODUCT.md`, `docs/RUNTIME.md`, `docs/RUNBOOK.md`, `contract.json` (`migration_gates`) และ gate BOO-165
-release ทุกแถวผ่าน `.github/workflows/check.yml` (jobs `contract`, `python`, `security`, `image`); deploy เป็น CLI นอก repo (ดู [16-deployment.md](16-deployment.md))
+release ทุกแถวผ่าน `.github/workflows/ci.yml` (job `contract`) และ `.github/workflows/check.yml` (jobs `python`, `security`, `image`); deploy เป็น CLI นอก repo (ดู [16-deployment.md](16-deployment.md))
 
 ```mermaid
 flowchart LR

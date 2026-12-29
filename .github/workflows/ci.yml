@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # Fail-closed: scripts/check.sh runs under `set -euo pipefail` and no step masks a failure.
+  contract:
+    name: Contract and tests (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Python
+        uses: actions/setup-python@83679a892e2d95755f2dac6acb0bfd1e9ac5d548 # v6.1.0
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Verify vendored schema matches pinned canonical
+        run: python3 scripts/check_schema_pin.py
+
+      - name: Check out pinned platform-ops-cli source (BOO-165, public, read-only)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: bookchaowalit/platform-ops-cli
+          ref: f372959408a4438eb41ef1a1ad3c8a53454dca0e
+          path: .ci-sources/platform-ops-cli
+          persist-credentials: false
+
+      - name: Re-extract platform-ops-cli schedules against the BOO-165 snapshot
+        run: python3 scripts/scheduler_inventory.py verify-source --source platform-ops-cli --repo .ci-sources/platform-ops-cli
+
+      - name: Run offline contract check and tests
+        env:
+          PLATFORM_OPS_CLI_ROOT: ${{ github.workspace }}/.ci-sources/platform-ops-cli
+          BOO165_REQUIRE_OPS_SOURCE: "1"
+        run: bash scripts/check.sh

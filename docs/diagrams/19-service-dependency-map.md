@@ -43,7 +43,7 @@ flowchart LR
 | Neon PostgreSQL | runtime, hard | `/readyz` 503, requests 500/504 | `app.py`, core `db.py` |
 | Sentry | runtime, soft | no error reports | `_sentry.py` |
 | platform-backend-core | build | pinned commit; change requires re-lock | `pyproject.toml`, `uv.lock` |
-| platform-ci-workflows, platform-ops-cli | CI | CI red | `.github/workflows/check.yml` |
+| platform-ci-workflows, platform-ops-cli | CI | CI red | `.github/workflows/check.yml`, `.github/workflows/ci.yml` |
 | `observability` platform | declared in `contract.json` | none in code | `contract.json` |
 
 Sources: `src/platform_workflow/cli.py`, `src/platform_workflow/app.py`, `src/platform_workflow/_sentry.py`, `pyproject.toml`, `Dockerfile`, `.github/workflows/check.yml`, `contract.json`, ops record: book-platforms-status (2026-11-03) (MCP hub, uptime worker, Neon project, Sentry `us.sentry.io`)
