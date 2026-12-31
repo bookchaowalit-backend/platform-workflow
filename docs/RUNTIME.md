@@ -147,7 +147,13 @@ is no global scanner, workspace discovery or BYPASSRLS credential.
 
 ## Local verification
 
-The existing offline check is unchanged: `bash scripts/check.sh`.
+The offline check is `bash scripts/check.sh`. It includes
+`tests/test_retry_and_duplicate.py`, which runs the shipped `JobStore` and `Worker`
+on in-memory SQLite with a manual clock: retry delays follow
+[`schema/job-execution.v1.schema.json`](../schema/job-execution.v1.schema.json), a job
+is dead after its last attempt, and a repeated idempotency key creates one execution.
+It does not cover locks, RLS or concurrent duplicates; the PostgreSQL suite does.
+
 The full suite requires `pytest`, `httpx`, `cryptography`, the installed core,
 and an explicitly supplied disposable PostgreSQL admin `PLATFORM_TEST_DSN`:
 
