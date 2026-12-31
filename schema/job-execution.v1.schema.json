@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/bookchaowalit-backend/platform-workflow/schema/job-execution.v1.schema.json",
+  "title": "Job execution v1",
+  "description": "Public execution state of one durable job, as returned by /v1/jobs. x-retry-policy states when a failed attempt runs again: min(max_delay_seconds, factor^attempts) seconds after the failure, until attempts reaches max_attempts and the job is dead.",
+  "x-retry-policy": {"strategy": "exponential", "factor": 2, "max_delay_seconds": 3600},
+  "type": "object",
+  "required": [
+    "id",
+    "workspace_id",
+    "queue",
+    "job_type",
+    "payload",
+    "run_at",
+    "attempts",
+    "max_attempts",
+    "status",
+    "lease_until",
+    "result",
+    "error_code",
+    "created_at",
+    "updated_at"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {"$ref": "#/$defs/uuid"},
+    "workspace_id": {"$ref": "#/$defs/uuid"},
+    "queue": {"$ref": "#/$defs/name"},
+    "job_type": {"$ref": "#/$defs/name"},
+    "payload": {"type": "object"},
+    "run_at": {"$ref": "#/$defs/timestamp"},
+    "attempts": {"type": "integer", "minimum": 0, "maximum": 100},
+    "max_attempts": {"type": "integer", "minimum": 1, "maximum": 100, "default": 3},
+    "status": {"enum": ["queued", "running", "succeeded", "dead", "cancelled"]},
+    "lease_until": {"anyOf": [{"$ref": "#/$defs/timestamp"}, {"type": "null"}]},
+    "result": {"description": "Any JSON value; null until the job succeeds."},
+    "error_code": {"anyOf": [{"$ref": "#/$defs/name"}, {"type": "null"}]},
+    "created_at": {"$ref": "#/$defs/timestamp"},
+    "updated_at": {"$ref": "#/$defs/timestamp"}
+  },
+  "$defs": {
+    "uuid": {"type": "string", "pattern": "^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$"},
+    "name": {"type": "string", "pattern": "^[A-Za-z0-9_.:-]{1,80}$"},
+    "timestamp": {"type": "string", "format": "date-time", "minLength": 1}
+  }
+}

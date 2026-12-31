@@ -5,10 +5,10 @@ coverage รวมที่วัดล่าสุด 79% (gate 77) ตาม `
 
 | Feature | Unit | Integration | Build / CI | E2E | Gap |
 |---|---|---|---|---|---|
-| Enqueue + idempotency | – | `test_jobs.py` idempotency, concurrent enqueue | – | – | – |
+| Enqueue + idempotency | `test_retry_and_duplicate.py` (SQLite) | `test_jobs.py` idempotency, concurrent enqueue | – | – | – |
 | Workspace isolation / RLS | – | `test_jobs.py` workspace isolation, missing context; `test_app_worker.py` scope + workspace | – | – | – |
 | Claim / lease fencing | – | `test_jobs.py` independent processes, expired lease fencing | – | – | – |
-| Retry, backoff, dead-letter | – | `test_jobs.py` backoff/dead-letter, expired final attempt | – | – | – |
+| Retry, backoff, dead-letter | `test_retry_and_duplicate.py` (SQLite) | `test_jobs.py` backoff/dead-letter, expired final attempt | – | – | – |
 | Cancel | – | `test_jobs.py` cancellation | – | – | – |
 | Completion replay | – | `test_jobs.py` scientific notation replay | – | – | – |
 | Input bounds / 422 vs 500 | – | `test_error_mapping.py` (fake DB), `test_jobs.py` bounds, JSONB expansion, unicode; `test_app_worker.py` 422 | – | – | – |
